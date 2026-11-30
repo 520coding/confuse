@@ -266,17 +266,19 @@ confuse是一款[混淆工具](https://github.com/520coding/confuse)，尽可能
 运行APP效果图，使用前请详细阅读[工具使用教程](https://www.yuque.com/docs/share/edd2603f-d09d-4795-ae71-b42419b99446?#《confuse使用说明》)<br />![screenshot](docs/images/screenshot-zh.png)
 <a name="c318fa67bf88d5d842cee03115743b4b"></a>
 # 更新日志
-<h3 id="K9F3B">v8.5.3（2026.11.12）热更新</h3>
+<h3 id="K9F3B">v8.5.4（2026.12.01）热更新</h3>
 
-1. 强化Swift[修改闭包]，外层量不再误提成成员、被写走 inout；weak / async / throws / $N 形参与嵌套捕获多处编译失败清掉
-2. 强化OC[修改闭包]，弱捕获不再被抽成强捕获宿主；__block / typeof / 同名局部遮蔽与类方法 invoke 多处修稳
-3. 强化OC/Swift[重命名类]，同名文件（含 xib）恒随类改名，简化配置选项
-4. 强化混编桥接，合成头保真形参/返回型/枚举结构体
-5. 强化OC[修改方法]换序，选择子原子换、关键字随槽位搬；KVC / 动态拼名与会改实参求值顺序的方法整名不换
-6. 修复Swift[修改控制流、插入文件、插入文本]，if/switch 表达式与隐式 return 不再被当语句改坏；#if 变体索引合并，改名不再漏 #else / 真机分支
-7. 优化智能命名，同义词保形与词形更稳；特征词与敏感词走参考项目替身池
-8. 修复[重命名文件夹]，新增支持 Xcode 16 同步文件夹工程；与 pbxproj / Run Script 路径跟改
-9. 修复OC[提取方法、拆分方法、拆分作用域]，goto 与标签不再切到两个方法；泛型 T / .mm lambda 不再写坏 helper 签名
+1. 修复OC[修改局部变量]，合取条件外层括号不再被剥掉，避免 && / || 优先级静默改变
+2. 修复Swift[替换方法]，async / typed throws 被调者带同样效果并补 await；实参按标签与变参位对齐
+3. 修复Swift[插入属性]，取址引用不再换成包装名，避免 KVO context 永不相等崩溃
+4. 修复Swift[修改方法]，NSRegularExpression 修改块不再自赋值导致编译失败
+5. 强化Swift[替换方法]，标签 / 返回型 / inout 不同的调用不再共用；枚举 case 模式不再当调用抽
+6. 修复OC[提取方法、拆分方法、拆分作用域]，帧地址会、GNU 语句表达式、MRC 捕获块多处修稳
+7. 修复Swift[提取方法、拆分方法]，顶层 defer / do-catch 切点危险区；async / throws 随宿主
+8. 修复全选叠加：OC 半改名 / 类点语法与 Swift 注入撞名等多处编译失败
+9. 修复宏展开与混编合成头保真；布局类死码不再对真实视图写增删子视图
+10. 修复OC/Swift[修改闭包]，隔离与 @available 门槛对齐；OC 类方法 helper / sizeof 与块改写多处修稳
+11. 修复OC/Swift[插入局部变量]，多声明符拆声明再 hoist；Swift 条件求值位不提前求、字面量按上下文提
 
 [查看更多历史更新记录](https://www.yuque.com/docs/share/39f2f60e-b6a8-443b-b005-b9364fb79b95?#《confuse更新说明》)
 <a name="41b9f638a3e62c9449ec872644258c8d"></a>

@@ -267,17 +267,19 @@ Update iterations will be carried out in the following order
 Run the APP rendering, please read the [tool usage tutorial](https://www.yuque.com/docs/share/cd0968ac-9c7e-415f-9e7c-1460b85e80e8) in detail before use<br />![screenshot](docs/images/screenshot-en.png)
 <a name="c318fa67bf88d5d842cee03115743b4b"></a>
 # Update log
-<h3 id="M2Q7R">v8.5.3 (2026.11.12) Hotfix</h3>
+<h3 id="M2Q7R">v8.5.4 (2026.12.01) Hotfix</h3>
 
-1. Enhanced Swift [Modify Closure]: outer variables are no longer wrongly promoted to members; writes use inout; cleared many compile failures around weak / async / throws / $N parameters and nested captures.
-2. Enhanced OC [Modify Closure]: weak captures are no longer extracted into a strongly capturing host; stabilized __block / typeof / same-name local shadowing and class-method invoke.
-3. Enhanced OC/Swift [Rename Class]: same-named files (including xib) always follow class rename; simplified configuration options.
-4. Enhanced mixed-language bridging: synthesized headers preserve parameter/return types and enum/struct fidelity.
-5. Enhanced OC [Modify Method] argument exchange: selectors swap atomically and keywords move with slots; KVC / dynamically assembled names and methods whose argument evaluation order would change keep the whole name unchanged.
-6. Fixed Swift [Modify Control Flow, Insert File, Insert Text]: if/switch expressions and implicit returns are no longer rewritten as statements; #if variant indexes are merged so rename no longer misses #else / device branches.
-7. Optimized smart naming: synonym shape and inflection are more stable; characteristic and sensitive words use the reference-project substitute pool.
-8. Fixed [Rename Folder]: added support for Xcode 16 synchronized folder projects; pbxproj / Run Script paths follow renames.
-9. Fixed OC [Extract Method, Split Method, Split Scope]: goto and its label are no longer split across two methods; generic T / .mm lambda no longer corrupt helper signatures.
+1. Fixed OC [Modify Local Variable]: outer parentheses on conjunctions are no longer stripped, avoiding silent && / || precedence changes.
+2. Fixed Swift [Replace Method]: async / typed-throws callees keep the same effects with await; arguments align by label and variadic slots.
+3. Fixed Swift [Insert Property]: address-taken references are no longer rewritten to wrappers, avoiding KVO context never matching and crashing.
+4. Fixed Swift [Modify Method]: NSRegularExpression modify blocks no longer self-assign and fail to compile.
+5. Enhanced Swift [Replace Method]: calls that differ by label / return type / inout no longer share a helper; enum case patterns are no longer treated as calls.
+6. Fixed OC [Extract Method, Split Method, Split Scope]: frame-address escapes, GNU statement expressions, and MRC captured blocks stabilized in several places.
+7. Fixed Swift [Extract Method, Split Method]: top-level defer / do-catch are cut-point danger zones; async / throws follow the host.
+8. Fixed full-select stacking: OC half-renames / class dot syntax colliding with Swift inject names and related compile failures.
+9. Fixed macro unfold and mixed-language synthesized-header fidelity; layout dead-code no longer mutates real view hierarchies.
+10. Fixed OC/Swift [Modify Closure]: isolation and @available gates align with the host; OC class-method helpers / sizeof and block rewrites stabilized in several places.
+11. Fixed OC/Swift [Insert Local Variable]: multi-declarator declarations are split before hoist; Swift conditional-evaluation sites are not forced eager, and literals follow context types.
 
 [View more historical update records](https://www.yuque.com/docs/share/39f2f60e-b6a8-443b-b005-b9364fb79b95?translate=en)
 <a name="41b9f638a3e62c9449ec872644258c8d"></a>
