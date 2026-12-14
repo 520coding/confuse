@@ -266,19 +266,22 @@ confuse是一款[混淆工具](https://github.com/520coding/confuse)，尽可能
 运行APP效果图，使用前请详细阅读[工具使用教程](https://www.yuque.com/docs/share/edd2603f-d09d-4795-ae71-b42419b99446?#《confuse使用说明》)<br />![screenshot](docs/images/screenshot-zh.png)
 <a name="c318fa67bf88d5d842cee03115743b4b"></a>
 # 更新日志
-<h3 id="K9F3B">v8.5.4（2026.12.01）热更新</h3>
+<h3 id="K9F3B">v8.5.5（2026.12.15）热更新</h3>
 
-1. 修复OC[修改局部变量]，合取条件外层括号不再被剥掉，避免 && / || 优先级静默改变
-2. 修复Swift[替换方法]，async / typed throws 被调者带同样效果并补 await；实参按标签与变参位对齐
-3. 修复Swift[插入属性]，取址引用不再换成包装名，避免 KVO context 永不相等崩溃
-4. 修复Swift[修改方法]，NSRegularExpression 修改块不再自赋值导致编译失败
-5. 强化Swift[替换方法]，标签 / 返回型 / inout 不同的调用不再共用；枚举 case 模式不再当调用抽
-6. 修复OC[提取方法、拆分方法、拆分作用域]，帧地址会、GNU 语句表达式、MRC 捕获块多处修稳
-7. 修复Swift[提取方法、拆分方法]，顶层 defer / do-catch 切点危险区；async / throws 随宿主
-8. 修复全选叠加：OC 半改名 / 类点语法与 Swift 注入撞名等多处编译失败
-9. 修复宏展开与混编合成头保真；布局类死码不再对真实视图写增删子视图
-10. 修复OC/Swift[修改闭包]，隔离与 @available 门槛对齐；OC 类方法 helper / sizeof 与块改写多处修稳
-11. 修复OC/Swift[插入局部变量]，多声明符拆声明再 hoist；Swift 条件求值位不提前求、字面量按上下文提
+1. 修复Swift[插入方法]，计算属性当实参且 getter 能调回这条调用链时不再注入，避免运行期栈溢出
+2. 强化Swift[修改控制流]，带显式类型、挤在 return / throw 后面、或分支是 throw / fatalError，可先降成语句再改
+3. 强化Swift[修改方法]交换参数，省掉默认值的调用可以在 return、赋值和 try 等语句前换序
+4. 修复Swift[修改方法、替换方法]，throws 只认声明上的效果；autoclosure 转发补上调用；#file / #line 留在原调用点，日志和崩溃位置不变
+5. 修复Swift[修改闭包]，ObjC 回调按调用点签名抽取；可选链调用上的强制解包留在调用上
+6. 修复Swift[提取方法、拆分方法]，元组解构、下标、取址和值类型成员写入不再漏判
+7. 修复Swift[插入局部变量]，三目运算能确定唯一形参类型才带标注提起；隐式 return、跨行类型和集合左值补齐类型
+8. 修复Swift[插入属性、修改字符串、插入图片]，os_log、Logger、Text 的字面量不再改成 String；数组和字典里靠前的同质字面量也按元素类型改
+9. 修复Swift全选编译：旧版编译器的 static 存储不写 nonisolated(unsafe)
+10. 修复OC[修改闭包]，宏实参里唯一的局部 self 跟着换名；sizeof 等不求值位置改回空指针写法
+11. 修复OC[修改控制流、插入控制流、插入图片]，类方法里不捕获 self 的 C++ lambda 不再写成 self.属性；类属性改为线程局部
+12. 修复OC[提取方法、拆分方法、拆分作用域]，挡住 self 赋值、同名遮蔽和未初始化传值；宏调用里的 self 对不上实参时不抽成类方法
+13. 修复OC[插入局部变量、插入属性、重命名属性]，MAX / ABS 一类空实参不提成局部变量；include guard 前面的 import 留在条件编译外面
+14. 修复OC[重命名全局变量、重命名全局方法、修改全局变量、重命名类]，C/C++ 里可见的全局量不再收成函数；环境检查非 UTF-8 的 .c 路径；类名预检按当前源码认声明
 
 [查看更多历史更新记录](https://www.yuque.com/docs/share/39f2f60e-b6a8-443b-b005-b9364fb79b95?#《confuse更新说明》)
 <a name="41b9f638a3e62c9449ec872644258c8d"></a>

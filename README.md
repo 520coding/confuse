@@ -267,19 +267,22 @@ Update iterations will be carried out in the following order
 Run the APP rendering, please read the [tool usage tutorial](https://www.yuque.com/docs/share/cd0968ac-9c7e-415f-9e7c-1460b85e80e8) in detail before use<br />![screenshot](docs/images/screenshot-en.png)
 <a name="c318fa67bf88d5d842cee03115743b4b"></a>
 # Update log
-<h3 id="M2Q7R">v8.5.4 (2026.12.01) Hotfix</h3>
+<h3 id="M2Q7R">v8.5.5 (2026.12.15) Hotfix</h3>
 
-1. Fixed OC [Modify Local Variable]: outer parentheses on conjunctions are no longer stripped, avoiding silent && / || precedence changes.
-2. Fixed Swift [Replace Method]: async / typed-throws callees keep the same effects with await; arguments align by label and variadic slots.
-3. Fixed Swift [Insert Property]: address-taken references are no longer rewritten to wrappers, avoiding KVO context never matching and crashing.
-4. Fixed Swift [Modify Method]: NSRegularExpression modify blocks no longer self-assign and fail to compile.
-5. Enhanced Swift [Replace Method]: calls that differ by label / return type / inout no longer share a helper; enum case patterns are no longer treated as calls.
-6. Fixed OC [Extract Method, Split Method, Split Scope]: frame-address escapes, GNU statement expressions, and MRC captured blocks stabilized in several places.
-7. Fixed Swift [Extract Method, Split Method]: top-level defer / do-catch are cut-point danger zones; async / throws follow the host.
-8. Fixed full-select stacking: OC half-renames / class dot syntax colliding with Swift inject names and related compile failures.
-9. Fixed macro unfold and mixed-language synthesized-header fidelity; layout dead-code no longer mutates real view hierarchies.
-10. Fixed OC/Swift [Modify Closure]: isolation and @available gates align with the host; OC class-method helpers / sizeof and block rewrites stabilized in several places.
-11. Fixed OC/Swift [Insert Local Variable]: multi-declarator declarations are split before hoist; Swift conditional-evaluation sites are not forced eager, and literals follow context types.
+1. Fixed Swift [Insert Method]: a computed property is no longer passed as an argument when its getter can call back into the same chain, avoiding a runtime stack overflow.
+2. Enhanced Swift [Modify Control Flow]: an if-expression with an explicit type, one sitting after return / throw, or one whose branch is throw / fatalError, can be lowered to a statement before rewriting.
+3. Enhanced Swift [Modify Method] argument exchange: a call that omits default arguments can be reordered in front of return, assignment, and try statements.
+4. Fixed Swift [Modify Method, Replace Method]: throws is taken only from the declaration. An autoclosure forwarder is now called. #file / #line stay at the original call site, so logs and crash locations do not move.
+5. Fixed Swift [Modify Closure]: Objective-C callbacks are extracted from the call-site signature. A force-unwrap on an optional chain stays on the call.
+6. Fixed Swift [Extract Method, Split Method]: tuple destructuring, subscripts, address-of, and value-type member writes are no longer missed.
+7. Fixed Swift [Insert Local Variable]: a ternary is hoisted with a type annotation only when the parameter type is unique. Implicit returns, types split across lines, and collection lvalues now get a type.
+8. Fixed Swift [Insert Property, Modify String, Insert Image]: literals for os_log, Logger, and Text are no longer rewritten as String. Earlier matching literals in arrays and dictionaries follow the element type.
+9. Fixed Swift full-select builds: static storage on older compilers does not get nonisolated(unsafe).
+10. Fixed OC [Modify Closure]: the single local self inside a macro argument is renamed with the local. Unevaluated positions such as sizeof go back to a null-pointer form.
+11. Fixed OC [Modify Control Flow, Insert Control Flow, Insert Image]: a C++ lambda in a class method that does not capture self is no longer written as self.property. Class properties use thread-local storage.
+12. Fixed OC [Extract Method, Split Method, Split Scope]: self assignment, same-name shadowing, and passing an uninitialized value are blocked. A macro call whose self does not match the argument is not extracted as a class method.
+13. Fixed OC [Insert Local Variable, Insert Property, Rename Property]: empty arguments of macros such as MAX / ABS are not turned into locals. Imports above an include guard stay outside the conditional.
+14. Fixed OC [Rename Global Variable, Rename Global Function, Modify Global Variable, Rename Class]: globals visible from C/C++ are no longer collected as functions. The environment check reports non-UTF-8 .c paths. Class-name precheck reads declarations from the current source.
 
 [View more historical update records](https://www.yuque.com/docs/share/39f2f60e-b6a8-443b-b005-b9364fb79b95?translate=en)
 <a name="41b9f638a3e62c9449ec872644258c8d"></a>
